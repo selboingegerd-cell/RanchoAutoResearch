@@ -4,11 +4,27 @@ AutoResearchClaw 0.5.0 已安装到 `.venv`，配置验证、CLI、Python 导入
 
 # 启动环境
 
+在仓库根目录执行：
+
 ```powershell
-cd C:\Users\RanchoTao\Desktop\RanchoAutoResearch\AutoResearchClaw
 .\.venv\Scripts\Activate.ps1
 $env:OPENAI_API_KEY = "<YOUR_OPENAI_API_KEY>"
 researchclaw doctor --config config.arc.yaml
+```
+
+`config.arc.yaml` 是被 Git 忽略的本机配置，不随仓库提交。新克隆后先从模板复制一份：
+
+```powershell
+Copy-Item config.researchclaw.example.yaml config.arc.yaml
+```
+
+然后在 `config.arc.yaml` 末尾加入 HITL 段，启用 `co-pilot` 和 USD 5 成本上限：
+
+```yaml
+hitl:
+  enabled: true
+  mode: co-pilot
+  cost_budget_usd: 5
 ```
 
 # DeepSeek 科研策略层
@@ -39,7 +55,7 @@ Codex-only 循环。
 researchclaw run --config config.arc.yaml --topic "<MY_RESEARCH_TOPIC>"
 ```
 
-`config.arc.yaml` 已启用原生 `co-pilot` HITL。请不要额外传 `--mode co-pilot`：当前上游 CLI 会用无成本上限的预设覆盖配置；省略该参数才能保留已设置的 USD 5 guardrail。
+`config.arc.yaml` 已启用原生 `co-pilot` HITL，无需再传 `--mode co-pilot`。即使传了，USD 5 guardrail 也会保留：内置预设都不设预算，CLI 会沿用配置文件中的 `hitl.cost_budget_usd`。
 
 # 需要我完成的事情
 
