@@ -1,0 +1,11 @@
+{
+  "agents": {
+    "codex": {
+      "argv": [
+        "codex-acp"
+      ]
+    }
+  },
+  "defaultPermissions": "approve-reads",
+  "nonInteractivePermissions": "deny"
+}
